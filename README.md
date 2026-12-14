@@ -1,6 +1,6 @@
 # AirCombatSim
 
-*By Avi Lochab, Machine Learning Engineer*
+*By Avi Lochab*
 
 **An AI fighter pilot that wins 83% of its dogfights, where the best hand-written tactic wins 25%.**
 
