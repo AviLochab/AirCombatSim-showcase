@@ -149,7 +149,6 @@ other. The next frontier for AirCombatSim is the fight beyond visual range.
 
 ## Code
 
-The source code is private. I'm happy to walk through the design and code in conversation.
+The source code is private.
 
 - Email: [lochabav@msu.edu](mailto:lochabav@msu.edu)
-- LinkedIn: [linkedin.com/in/avi-lochab-20207721b](https://linkedin.com/in/avi-lochab-20207721b)
