@@ -1,5 +1,7 @@
 # AirCombatSim
 
+*By Avi Lochab, Machine Learning Engineer*
+
 **An AI fighter pilot that wins 83% of its dogfights, where the best hand-written tactic wins 25%.**
 
 AirCombatSim is a physics-based air combat simulator and a reinforcement-learning pilot trained inside
@@ -17,7 +19,7 @@ from the project's 3D replay viewer; the clip plays at five times real speed.*
 
 - **83.1% wins against 24.6%** for the best scripted tactic, over the same 2,800 seeded fights.
 - **85.1% wins against the MiG-21bis**, a jet it never trained against (1,400 fights).
-- **88.8% wins against the scripted BFM tactic itself.** BFM against BFM wins 0% of the time.
+- **88.8% wins against the BFM tactic it first learned from**, losing only 3 of 400 fights.
 - **Ground crashes cut from 11% to zero.** An early version of the pilot crashed in 11.0% of 1,000
   fights against the five fighting tactics; the final pilot crashed in none of 2,800.
 - **Stalemates cut from 75% to 13%.** Scripted fights end with no winner 74.6% of the time; the RL
@@ -48,8 +50,8 @@ bleeds energy (red), the hardest turn it can hold (10.9 deg/s) and its corner sp
 ### A full 3D dogfight
 
 Two jets fight in three dimensions under real energy physics, so diving for speed and zooming back up
-work the way they do in a real aircraft. A gun kill follows a trigger rule with range, duration and
-position-relative-to-target parameters, and the RL pilot flies with an Auto-GCAS-style ground-collision
+work the way they do in a real aircraft. A gun kill requires the target to stay within range and in
+front of the guns for a set time, and the RL pilot flies with an Auto-GCAS-style ground-collision
 safety system. Flying into the ground loses the fight.
 
 ### Scripted opponents
@@ -60,8 +62,9 @@ them. They are based on established dogfighting and energy-management principles
 
 ### The RL pilot
 
-The pilot learned to fight in simulation and was refined in stages against harder and harder
-opponents.
+The pilot was trained with reinforcement learning (PPO). It first learned by imitating the best
+scripted tactic, then improved over four training phases against harder and harder opponents,
+finishing by fighting earlier versions of itself.
 
 ## Catching the pilot gaming its reward
 
@@ -74,6 +77,9 @@ never fighting: it flew away until the fight ended in a draw. After the fix it t
 **It learned to dive into the ground.** Against harder opponents, some fights ended the same way:
 starting on the defensive, the pilot dove away and hit the ground long after the dive began. After the
 fix, ground crashes went to zero.
+
+Each loophole was closed by changing what the pilot is rewarded for, together with the ground-collision
+safety system, and the pilot's win rate went up, not down.
 
 ## Results
 
@@ -146,3 +152,4 @@ other. The next frontier for AirCombatSim is the fight beyond visual range.
 The source code is private. I'm happy to walk through the design and code in conversation.
 
 - Email: [lochabav@msu.edu](mailto:lochabav@msu.edu)
+- LinkedIn: [linkedin.com/in/avi-lochab-20207721b](https://linkedin.com/in/avi-lochab-20207721b)
